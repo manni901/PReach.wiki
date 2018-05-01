@@ -4,7 +4,7 @@
          Node reachability problem can be solved in linear time using normal traversals like breadth-first search and depth-first search. However, these techniques are not efficient and are slow. Hence, PReach method is used to solve the reachability problem. This GitHub repository is the implementation of PReach in proper modular 
 Format. For denser networks, edge selections can be done using three sampling techniques i.e. Fixed Edge Sampling, Random Sampling, and Weighted Random Sampling. These methods are explained in detail in the later section.
 
-**PReach Implementation: ** 
+**PReach Implementation:**
 
 	PReach method is used to determine whether 2 nodes in a graph are reachable or not. There are two classes namely Term and Polynomial to store the equations and coefficient. 
 
