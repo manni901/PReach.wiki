@@ -98,6 +98,5 @@ Instructions to Run the project:
 
 
 Sample Example:
-
-[[/images/sample_graph.png]]
+[[https://github.com/manni901/PReach/blob/master/Images/Add_Edge_12.PNG|alt=octocat]]
 
