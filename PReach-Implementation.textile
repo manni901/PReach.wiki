@@ -97,6 +97,32 @@ Weighted sampling is done in SausageSolver.h file.
 Instructions to Run the project:
 
 
-Sample Example:
+Sample Example to illustrate the Algorithm:
+
+Consider the following graph:
+
+[[https://github.com/manni901/PReach/blob/master/Images/sample_graph.PNG|alt=octocat]]
+
+The problem is to find whether a path from node 1 to node 4 is present or not. Initially only node 1 is reachable and following is a first term with initialized variables. Coefficient would be 1 and present edges and absent edges would be null.
+
+[[https://github.com/manni901/PReach/blob/master/Images/Initial_edge.PNG|alt=octocat]]
+
+Then we call AddEdge(1,2) to at the first edge. There are two possibilities, either the edge is present or absent. Then we call Collapse() function to find the reachable nodes and cuts. If, the target edge is present in the reachable nodes, then we can collapse present term. Similarly if we find the cut in the graph then we can collapse the absent term. Following table shows the reachable nodes and collapsible terms after adding edge (1,2)
+
 [[https://github.com/manni901/PReach/blob/master/Images/Add_Edge_12.PNG|alt=octocat]]
+
+Since, targetNode & ~reachable_nodes_A == targetNode, we can collase Term 2 from the above diagram. Now, we call AddEdge(2,4) and get the following results.
+
+[[https://github.com/manni901/PReach/blob/master/Images/Add_Edge_24.PNG|alt=octocat]]
+
+Since, in the above reachable nodes, target node 4 is present, we can collapse Term 1.1. Now we call AddEdge(3,4) and multiply with the remaining terms. Following are the results.
+
+[[https://github.com/manni901/PReach/blob/master/Images/Add_Edge_34.PNG|alt=octocat]]
+
+Finally we have edge (2,3) and call AddEdge(2,3) to get the following final results. 
+
+[[https://github.com/manni901/PReach/blob/master/Images/Add_Edge_23.PNG|alt=octocat]]
+
+So, probability of path being present between node 1 and 4 is (p12. p24 ) + (p12. q24. p 34. p23). 
+
 
