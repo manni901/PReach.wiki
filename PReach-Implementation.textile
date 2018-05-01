@@ -21,7 +21,7 @@ Bool CollapseX()
 Bool CollapseY()
 
 All the subgraphs are stored in the form of Term class where edges present in the subgraph is stored in X_ bitmap and edges absent from the subgraph is stored in Y_ subgraph. The probability of this subset is stored in coef_ variable. 
-There are three operations performed in Term class. Multiply is used to add a new edge to the subgraph, CollapseX() is used to find all the reachable nodes from the sub graph. If targetNode & reachable_nodes == targetNode, path is found and this term can be collapsed. Similarly, CollapseY() is used to find all the non-reachable nodes from the subgraph. If targetNode & ~reachable_nodes_A == targetNode, this represents a cut and targetNode is not reachable and this term can be collapsed.  
+There are three operations performed in Term class. Multiply is used to add a new edge to the subgraph, CollapseX() is used to find all the reachable nodes from the subgraph. If targetNode & reachable_nodes == targetNode, path is found and this term can be collapsed. Similarly, CollapseY() is used to find all the non-reachable nodes from the subgraph. If targetNode & ~reachable_nodes_A == targetNode, this represents a cut and targetNode is not reachable and this term can be collapsed.  
 
 Polynomial Class:
 	
@@ -34,8 +34,8 @@ Operations
 AddEdge(int edge_index, double p)
 
 
-Polynomial class has three data members i.e. terms, x_star_coefficient and y_star_coefficient. All the subgraphs are stored in Vector<Term> terms. X_star_coefficient and y_star_coefficient represents probability of path being present or absent. 
-Polynomial class has a function called AddEdge() which multiplies each previous term with the new term. This method internally calls Multiply() method of the Term class. For each term, there are two possibilities, edge is present or absent. Then for each term, reachable nodes are obtained by breadth first search of the graph and if the target node is present in the reachable nodes, then that term can be collapsed and coefficient is added to the result. 
+The polynomial class has three data members i.e. terms, x_star_coefficient, and y_star_coefficient. All the subgraphs are stored in Vector<Term> terms. X_star_coefficient and y_star_coefficient represent a probability of path being present or absent. 
+The polynomial class has a function called AddEdge() which multiplies each previous term with the new term. This method internally calls Multiply() method of the Term class. For each term, there are two possibilities, the edge is present or absent. Then for each term, reachable nodes are obtained by the breadth-first search of the graph and if the target node is present in the reachable nodes, then that term can be collapsed and the coefficient is added to the result. 
 
 
 
@@ -58,7 +58,7 @@ else , add Yterm to new_terms.
 
 Dense networks:
 	
-	PReach is not efficient when the network is dense and populated because XY polynomial keeps on increasing. In that case we can sample the data and then apply PReach on the sampled data. In this implementation, following three sampling methods are used for sampling the data.
+	PReach is not efficient when the network is dense and populated because XY polynomial keeps on increasing. In that case, we can sample the data and then apply PReach on the sampled data. In this implementation, following three sampling methods are used for sampling the data.
 
 1.	Fixed Edges Sampling
 2.	Random Sampling
@@ -84,12 +84,12 @@ Weighted Random Sampling:
 Subset Probability = (P of all the edges in subset*cut_size)/subset_size
 
 3.	Number of edges to sample = Total number of edge *subset Probability
-4.	Once we have number of edges to sample,
+4.	Once we have the number of edges to sample,
 
 a.	Pick one edge subset randomly.
 b.	Sample all its edges as in random sampling
-c.	Remove subset from collection.
-d.	Subtract budget by number of edges sampled.
+c.	Remove subset from the collection.
+d.	Subtract budget by the number of edges sampled.
 
 Weighted sampling is done in SausageSolver.h file.
 
@@ -98,3 +98,6 @@ Instructions to Run the project:
 
 
 Sample Example:
+
+
+
