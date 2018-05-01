@@ -1,0 +1,100 @@
+**Introduction:**
+	 There are many applications of graphs in real life like representing the friends on social media where each node is a user and edges represents relationships, google maps where the graph is used to find the shortest route between two locations, e-commerce websites where graphs are used to recommend the products based on the search history. One of the most interesting problem in the graph is node reachability problem i.e. whether two nodes are reachable from each other. One Application of node reachability problem is to find whether two papers are indirectly dependent on each other where citations are represented by the link. Network reachability is also a very important problem in bioinformatics topics like gene regulatory networks, protein-protein interactions, and metabolic networks.  
+	
+         Node reachability problem can be solved in linear time using normal traversals like breadth-first search and depth-first search. However, these techniques are not efficient and are slow. Hence, PReach method is used to solve the reachability problem. This GitHub repository is the implementation of PReach in proper modular 
+Format. For denser networks, edge selections can be done using three sampling techniques i.e. Fixed Edge Sampling, Random Sampling, and Weighted Random Sampling. These methods are explained in detail in the later section.
+
+**PReach Implementation: ** 
+
+	PReach method is used to determine whether 2 nodes in a graph are reachable or not. There are two classes namely Term and Polynomial to store the equations and coefficient. 
+
+Term Class:
+  	
+Members: 
+        Edges x (edges present in the term)
+        Edges y (edges absent from the term)
+        Double coefficient
+
+Operations:
+Multiply(int edge_index, int p, bool isPresent)
+Bool CollapseX()
+Bool CollapseY()
+
+All the subgraphs are stored in the form of Term class where edges present in the subgraph is stored in X_ bitmap and edges absent from the subgraph is stored in Y_ subgraph. The probability of this subset is stored in coef_ variable. 
+There are three operations performed in Term class. Multiply is used to add a new edge to the subgraph, CollapseX() is used to find all the reachable nodes from the sub graph. If targetNode & reachable_nodes == targetNode, path is found and this term can be collapsed. Similarly, CollapseY() is used to find all the non-reachable nodes from the subgraph. If targetNode & ~reachable_nodes_A == targetNode, this represents a cut and targetNode is not reachable and this term can be collapsed.  
+
+Polynomial Class:
+	
+Members
+vector<Term> terms
+Double x_star_coefficient
+Double y_star_coefficient
+
+Operations
+AddEdge(int edge_index, double p)
+
+
+Polynomial class has three data members i.e. terms, x_star_coefficient and y_star_coefficient. All the subgraphs are stored in Vector<Term> terms. X_star_coefficient and y_star_coefficient represents probability of path being present or absent. 
+Polynomial class has a function called AddEdge() which multiplies each previous term with the new term. This method internally calls Multiply() method of the Term class. For each term, there are two possibilities, edge is present or absent. Then for each term, reachable nodes are obtained by breadth first search of the graph and if the target node is present in the reachable nodes, then that term can be collapsed and coefficient is added to the result. 
+
+
+
+
+
+AddEdge(int edge_number, double p)
+vector<Terms> new_terms;
+Foreach term in terms
+Xterm = term;
+Xterm.Multiply(edge_number, p, true)
+Bool isCollapsed = Xterm.CollapseX()
+If isCollapsed, add Xterm.coefficient to x_star_coefficient.
+Else, add Xterm to new_terms
+
+Yterm = term
+Yterm.Multiply(edge_number, p, false)
+Bool isCollapsed = Yterm.CollapseY();
+If isCollapsed, add Yterm.coefficient to y_star_coefficient.
+else , add Yterm to new_terms.
+
+Dense networks:
+	
+	PReach is not efficient when the network is dense and populated because XY polynomial keeps on increasing. In that case we can sample the data and then apply PReach on the sampled data. In this implementation, following three sampling methods are used for sampling the data.
+
+1.	Fixed Edges Sampling
+2.	Random Sampling
+3.	Weighted Random Sampling
+
+
+Fixed Edges Sampling:
+	
+	Edges are assigned fixed probability p. Random number r is generated using random number generator and if r> p then set p=1 , otherwise set p=0. RandomSolver.h file has the implementation of fixed Edges Sampling.
+
+Random Sampling:
+
+
+
+
+Weighted Random Sampling:
+	
+	Following are the steps for Weighted Random Sampling.
+
+1.	Generate all the cuts from the graph.
+2.	For each cut, find the subset probability of all edges in the subset by 
+
+Subset Probability = (P of all the edges in subset*cut_size)/subset_size
+
+3.	Number of edges to sample = Total number of edge *subset Probability
+4.	Once we have number of edges to sample,
+
+a.	Pick one edge subset randomly.
+b.	Sample all its edges as in random sampling
+c.	Remove subset from collection.
+d.	Subtract budget by number of edges sampled.
+
+Weighted sampling is done in SausageSolver.h file.
+
+
+Instructions to Run the project:
+
+
+Sample Example:
