@@ -99,5 +99,5 @@ Instructions to Run the project:
 
 Sample Example:
 
-[[images/sample_graph.png]]
+[[/images/sample_graph.png]]
 
