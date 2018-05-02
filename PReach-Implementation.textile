@@ -69,19 +69,19 @@ else , add Yterm to new_terms.
 3.	Weighted Random Sampling
 
 
-Fixed Edge Sampling:
+**Fixed Edge Sampling:**
 	
-	Edges are assigned fixed probability p. Random number r is generated using random number generator and if r> p then set p=1 , otherwise set p=0. RandomSolver.h file has the implementation of fixed Edges Sampling.
+	Edges are assigned fixed probability p. Random number r is generated using random number generator and if r> p then set p=1, otherwise set p=0. RandomSolver.h file has the implementation of fixed Edges Sampling.
 
-Random Sampling:
+**Random Sampling:**
+  
+         This is Bernoulli's sampling where for each edge with probability P, random number r is generated. If r>P, then the edge can be used for sampling. Then, we generate another random number re for each selected edge and if re>pe then set pe=1 else make pe=0.
 
 
-
-
-Weighted Random Sampling:
+**Weighted Random Sampling:**
 	
 	Following are the steps for Weighted Random Sampling.
-
+<pre><code>
 1.	Generate all the cuts from the graph.
 2.	For each cut, find the subset probability of all edges in the subset by 
 
@@ -94,7 +94,7 @@ a.	Pick one edge subset randomly.
 b.	Sample all its edges as in random sampling
 c.	Remove subset from the collection.
 d.	Subtract budget by the number of edges sampled.
-
+</code></pre>
 Weighted sampling is done in SausageSolver.h file.
 
 ***
