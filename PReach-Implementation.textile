@@ -127,10 +127,17 @@ Since, in the above reachable nodes, target node 4 is present, we can collapse T
 
 [[https://github.com/manni901/PReach/blob/master/Images/Add_Edge_34.PNG|alt=octocat]]
 
-Finally we have edge (2,3) and call AddEdge(2,3) to get the following final results. 
+Finally, we have edge (2,3) and call AddEdge(2,3) to get the following final results. 
 
 [[https://github.com/manni901/PReach/blob/master/Images/Add_Edge_23.PNG|alt=octocat]]
 
-So, probability of path being present between node 1 and 4 is (p12. p24 ) + (p12. q24. p 34. p23). 
+So, the probability of path being present between node 1 and 4 is (p12. p24 ) + (p12. q24. p 34. p23). 
 
 
+***
+
+**References:**
+
+* https://www.cise.ufl.edu/~atodor/reachability_conference.pdf
+* https://pdfs.semanticscholar.org/d503/665b98dc5c5630b39ac53ebee5a9cfa1f084.pdf
+* http://bioinformatics.cise.ufl.edu/PReach/
