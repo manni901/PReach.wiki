@@ -41,8 +41,8 @@ The polynomial class has a function called AddEdge() which multiplies each previ
 ***
 
 **Pseudo code for AddEdege function**
-
-AddEdge(int edge_number, double p)
+<pre><code>
+AddEdge(int edge_number, double p){
 vector<Terms> new_terms;
 Foreach term in terms
 Xterm = term;
@@ -56,7 +56,8 @@ Yterm.Multiply(edge_number, p, false)
 Bool isCollapsed = Yterm.CollapseY();
 If isCollapsed, add Yterm.coefficient to y_star_coefficient.
 else , add Yterm to new_terms.
-
+}
+</code></pre>
 ***
 
 **Dense networks:**
